@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Carnival 2026</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#fffaf5;
+    color:#39364b;
+}
+
+/* HEADER */
+
+header{
+    background:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 3px 12px #ddd;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#bd7181;
+}
+
+.logo span{
+    color:#778eaa;
+}
+
+nav a{
+    text-decoration:none;
+    color:#494457;
+    margin:0 10px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#bd7181;
+}
+
+/* HERO */
+
+.hero{
+    min-height:550px;
+    background:linear-gradient(120deg,#f6ded1,#e0eaf5,#e9def2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero h3{
+    color:#a36d7b;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:60px;
+    color:#637c9d;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:650px;
+    line-height:1.8;
+    color:#595568;
+}
+
+.btn{
+    display:inline-block;
+    background:#b96f82;
+    color:white;
+    padding:14px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    margin-top:25px;
+}
+
+/* COMMON */
+
+section{
+    padding:70px 8%;
+}
+
+.heading{
+    text-align:center;
+    font-size:35px;
+    color:#7187a5;
+    margin-bottom:15px;
+}
+
+.subheading{
+    text-align:center;
+    color:#817b89;
+    margin-bottom:40px;
+}
+
+/* ABOUT */
+
+.about{
+    text-align:center;
+    background:white;
+}
+
+.about p{
+    max-width:850px;
+    margin:auto;
+    line-height:2;
+}
+
+/* CATEGORY CARDS */
+
+.categories{
+    background:#fffaf5;
+}
+
+.category-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.category{
+    text-align:center;
+    padding:30px 20px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.category:nth-child(1){background:#f8e0d6;}
+.category:nth-child(2){background:#dce9f5;}
+.category:nth-child(3){background:#e9def2;}
+.category:nth-child(4){background:#e1eddc;}
+
+.category:hover{
+    transform:translateY(-8px);
+    box-shadow:0 8px 20px #ddd;
+}
+
+.category h3{
+    margin:12px;
+    color:#635a76;
+}
+
+.category p{
+    line-height:1.6;
+    font-size:14px;
+}
+
+.category a{
+    display:inline-block;
+    margin-top:18px;
+    background:#fff;
+    color:#846b83;
+    padding:10px 20px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* EVENT DETAILS */
+
+.events{
+    background:#f0edf5;
+}
+
+.event-group{
+    max-width:900px;
+    margin:25px auto;
+}
+
+.event-group details{
+    margin:15px 0;
+    background:white;
+    border-radius:13px;
+    overflow:hidden;
+    box-shadow:0 3px 12px #ddd;
+}
+
+.event-group summary{
+    padding:22px;
+    font-size:18px;
+    font-weight:bold;
+    color:#667d9e;
+    cursor:pointer;
+    list-style:none;
+}
+
+.event-group summary::after{
+    content:"+";
+    float:right;
+    color:#bc7386;
+    font-size:23px;
+}
+
+.event-group details[open] summary::after{
+    content:"−";
+}
+
+.event-content{
+    padding:10px 25px 25px;
+    line-height:1.9;
+    color:#615d6b;
+}
+
+.event-content h4{
+    color:#b56f82;
+    margin-top:12px;
+}
+
+.event-content a{
+    display:inline-block;
+    background:#b96f82;
+    color:white;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:20px;
+    margin-top:15px;
+}
+
+/* SCHEDULE */
+
+.schedule{
+    background:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:17px;
+    border:1px solid #e1dce8;
+    text-align:center;
+}
+
+th{
+    background:#8297b1;
+    color:white;
+}
+
+tr:hover{
+    background:#f9e8e4;
+}
+
+/* GALLERY */
+
+.gallery{
+    background:#fffaf5;
+}
+
+.gallery-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.gallery-box{
+    height:180px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:15px;
+    font-size:23px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.gallery-box:hover{
+    transform:scale(1.05);
+}
+
+.g1{background:#f5dacf;}
+.g2{background:#dce8f5;}
+.g3{background:#e8def2;}
+.g4{background:#dcebdc;}
+
+/* REGISTRATION */
+
+.register{
+    background:#eae2f1;
+}
+
+.form-box{
+    max-width:550px;
+    margin:auto;
+    padding:30px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 5px 20px #d8cedc;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:1px solid #ddd3e2;
+    border-radius:8px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#b96f82;
+    color:white;
+    font-size:16px;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+    background:#e4edf3;
+    line-height:2.2;
+}
+
+footer{
+    background:#50566b;
+    color:white;
+    padding:25px;
+    text-align:center;
+    line-height:2;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    th,td{
+        font-size:12px;
+        padding:9px 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">CAMPUS<span>CARNIVAL</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#categories">Categories</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#register">Register</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <h3>THE CELEBRATION BEGINS HERE</h3>
+
+    <h1>CAMPUS CARNIVAL 2026</h1>
+
+    <p>
+        Discover your talent, explore new opportunities and
+        celebrate creativity. A place where technology,
+        culture and entertainment come together!
+    </p>
+
+    <a href="#categories" class="btn">Explore Our Events ↓</a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="heading">About Our Festival</h2>
+
+    <p>
+        Campus Carnival 2026 is a grand college festival
+        designed to bring students together through
+        technical competitions, cultural performances,
+        sports and creative activities. Explore events,
+        learn new skills and create unforgettable memories.
+    </p>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+    <h2 class="heading">Explore Categories</h2>
+
+    <p class="subheading">Choose your favourite category to discover events.</p>
+
+    <div class="category-container">
+
+        <div class="category">
+            <h1>💻</h1>
+            <h3>Technical</h3>
+            <p>Coding, robotics, innovation and technology.</p>
+            <a href="#technical">Explore More →</a>
+        </div>
+
+        <div class="category">
+            <h1>🎭</h1>
+            <h3>Cultural</h3>
+            <p>Dance, music, drama and stage performances.</p>
+            <a href="#cultural">Explore More →</a>
+        </div>
+
+        <div class="category">
+            <h1>🎨</h1>
+            <h3>Creative</h3>
+            <p>Art, photography, design and creativity.</p>
+            <a href="#creative">Explore More →</a>
+        </div>
+
+        <div class="category">
+            <h1>🏆</h1>
+            <h3>Sports</h3>
+            <p>Games, competitions and team activities.</p>
+            <a href="#sports">Explore More →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DETAILED EVENTS -->
+
+<section class="events" id="events">
+
+    <h2 class="heading">Event Information</h2>
+
+    <p class="subheading">
+        Click on any event below to view complete information.
+    </p>
+
+    <!-- TECHNICAL -->
+
+    <div class="event-group" id="technical">
+
+        <h2>💻 Technical Events</h2>
+
+        <details>
+            <summary>Code Challenge</summary>
+
+            <div class="event-content">
+
+                <h4>About the Event</h4>
+                <p>Test your programming knowledge by solving exciting coding problems.</p>
+
+                <h4>Rules</h4>
+                <p>1. Individual participation only.</p>
+                <p>2. Participants must solve the given problems.</p>
+                <p>3. Time limit will be announced by organisers.</p>
+
+                <h4>Prizes</h4>
+                <p>🥇 First Prize: ₹3,000</p>
+                <p>🥈 Second Prize: ₹2,000</p>
+
+                <p><b>Venue:</b> Computer Laboratory</p>
+                <p><b>Time:</b> 10:00 AM</p>
+
+                <a href="#register">Register Now</a>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>Robotics Competition</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Showcase your robotic models, engineering knowledge and innovative ideas.</p>
+
+                <h4>Rules</h4>
+                <p>1. Teams can have 2–4 members.</p>
+                <p>2. Participants must bring their own models.</p>
+                <p>3. Judges' decisions are final.</p>
+
+                <h4>Prizes</h4>
+                <p>🥇 First Prize: ₹3,000</p>
+                <p>🥈 Second Prize: ₹2,000</p>
+
+                <p><b>Venue:</b> Innovation Lab</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Paper Presentation</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Present your innovative research ideas and technical concepts.</p>
+
+                <h4>Rules</h4>
+                <p>1. Maximum two members per team.</p>
+                <p>2. Presentation time is 8 minutes.</p>
+                <p>3. Original ideas are encouraged.</p>
+
+                <p><b>Venue:</b> Seminar Hall</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+    </div>
+
+    <!-- CULTURAL -->
+
+    <div class="event-group" id="cultural">
+
+        <h2>🎭 Cultural Events</h2>
+
+        <details>
+            <summary>Dance Competition</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Show your dancing talent through solo or group performances.</p>
+
+                <h4>Rules</h4>
+                <p>1. Solo and group performances are allowed.</p>
+                <p>2. Maximum performance time is 5 minutes.</p>
+                <p>3. Appropriate music must be selected.</p>
+
+                <h4>Prizes</h4>
+                <p>🥇 First Prize: ₹2,500</p>
+                <p>🥈 Second Prize: ₹1,500</p>
+
+                <p><b>Venue:</b> Main Auditorium</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Singing Competition</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Present your musical talent and entertain the audience.</p>
+
+                <h4>Rules</h4>
+                <p>1. Solo singing only.</p>
+                <p>2. Participants can choose their preferred language.</p>
+                <p>3. Performance time is 4 minutes.</p>
+
+                <p><b>Venue:</b> Main Stage</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+    </div>
+
+    <!-- CREATIVE -->
+
+    <div class="event-group" id="creative">
+
+        <h2>🎨 Creative Events</h2>
+
+        <details>
+            <summary>Photography Contest</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Capture beautiful moments and express your creativity through photography.</p>
+
+                <h4>Rules</h4>
+                <p>1. Submit original photographs.</p>
+                <p>2. Photo editing must be minimal.</p>
+                <p>3. One entry per participant.</p>
+
+                <p><b>Venue:</b> Art Gallery</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Poster Designing</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Create attractive posters based on the announced theme.</p>
+
+                <h4>Rules</h4>
+                <p>1. Individual participation.</p>
+                <p>2. Original designs only.</p>
+                <p>3. Complete the design within the given time.</p>
+
+                <p><b>Venue:</b> Drawing Hall</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+    </div>
+
+    <!-- SPORTS -->
+
+    <div class="event-group" id="sports">
+
+        <h2>🏆 Sports Events</h2>
+
+        <details>
+            <summary>Cricket Tournament</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Participate in an exciting cricket tournament and compete as a team.</p>
+
+                <h4>Rules</h4>
+                <p>1. Each team should have 11 players.</p>
+                <p>2. Tournament format will be decided by organisers.</p>
+                <p>3. Follow the official match rules.</p>
+
+                <p><b>Venue:</b> College Ground</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Badminton</summary>
+
+            <div class="event-content">
+                <h4>About the Event</h4>
+                <p>Show your badminton skills in singles and doubles matches.</p>
+
+                <h4>Rules</h4>
+                <p>1. Singles and doubles categories available.</p>
+                <p>2. Standard badminton rules apply.</p>
+                <p>3. Participants must report before their match.</p>
+
+                <p><b>Venue:</b> Indoor Stadium</p>
+
+                <a href="#register">Register Now</a>
+            </div>
+        </details>
+
+    </div>
+
+</section>
+
+<!-- SCHEDULE -->
+
+<section class="schedule" id="schedule">
+
+    <h2 class="heading">Event Schedule</h2>
+
+    <p class="subheading">Explore the festival timetable.</p>
+
+    <table>
+
+        <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>Venue</th>
+        </tr>
+
+        <tr>
+            <td>09:00 AM</td>
+            <td>Inauguration</td>
+            <td>Auditorium</td>
+        </tr>
+
+        <tr>
+            <td>10:00 AM</td>
+            <td>Technical Events</td>
+            <td>Computer Lab</td>
+        </tr>
+
+        <tr>
+            <td>12:00 PM</td>
+            <td>Creative Events</td>
+            <td>Seminar Hall</td>
+        </tr>
+
+        <tr>
+            <td>02:00 PM</td>
+            <td>Cultural Events</td>
+            <td>Main Stage</td>
+        </tr>
+
+        <tr>
+            <td>04:00 PM</td>
+            <td>Prize Distribution</td>
+            <td>Auditorium</td>
+        </tr>
+
+    </table>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery">
+
+    <h2 class="heading">Festival Gallery</h2>
+
+    <p class="subheading">Explore our festival highlights.</p>
+
+    <div class="gallery-container">
+
+        <div class="gallery-box g1">🎭 CULTURAL</div>
+        <div class="gallery-box g2">💻 TECHNICAL</div>
+        <div class="gallery-box g3">🏆 WINNERS</div>
+        <div class="gallery-box g4">🎉 CELEBRATION</div>
+
+    </div>
+
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="register" id="register">
+
+    <h2 class="heading">Register For Events</h2>
+
+    <p class="subheading">Be a part of Campus Carnival 2026!</p>
+
+    <div class="form-box">
+
+        <form action="#" method="get">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="tel" placeholder="Phone Number" required>
+
+            <input type="text" placeholder="College Name" required>
+
+            <select required>
+                <option value="">Select Event</option>
+                <option>Code Challenge</option>
+                <option>Robotics Competition</option>
+                <option>Paper Presentation</option>
+                <option>Dance Competition</option>
+                <option>Singing Competition</option>
+                <option>Photography Contest</option>
+                <option>Poster Designing</option>
+                <option>Cricket Tournament</option>
+                <option>Badminton</option>
+            </select>
+
+            <textarea rows="4" placeholder="Your Message"></textarea>
+
+            <button type="submit">Submit Registration</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+    <h2 class="heading">Contact Us</h2>
+
+    <p>📍 College Campus, Andhra Pradesh</p>
+    <p>📧 campuscarnival@gmail.com</p>
+    <p>📞 +91 98765 43210</p>
+
+</section>
+
+<footer>
+    <p>© 2026 CAMPUS CARNIVAL | All Rights Reserved</p>
+    <p>Designed with ❤️ by Student Developers</p>
+</footer>
+
+</body>
+</html>
